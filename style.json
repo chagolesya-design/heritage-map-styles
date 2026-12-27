@@ -260,7 +260,7 @@
         false
       ],
       "paint": {
-        "fill-color": "#FF0000",
+        "fill-color": "#E8E8E8",
         "fill-opacity": [
           "interpolate",
           [

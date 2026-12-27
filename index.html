@@ -40,6 +40,32 @@
     });
 
     map.addControl(new maplibregl.NavigationControl());
+    map.on('load', () => {
+    map.addSource('squares', {
+        type: 'geojson',
+        data: './squares.geojson'
+    });
+
+    map.addLayer({
+        id: 'squares-fill',
+        type: 'fill',
+        source: 'squares',
+        paint: {
+            'fill-color': '#E8E8E8',
+            'fill-opacity': 0.5
+        }
+    });
+
+    map.addLayer({
+        id: 'squares-outline',
+        type: 'line',
+        source: 'squares',
+        paint: {
+            'line-color': '#A0A0A0',
+            'line-width': 1
+        }
+    });
+});
 
     const labels = {
         wood: 'Лісові насадження / Woodland',
